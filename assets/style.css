@@ -24,3 +24,6 @@ ol.passos{padding-left:1.2em}.faq details{border:1px solid #e3e7ee;border-radius
 footer{background:var(--azul);color:#cfd8e6;font-size:.85rem}footer .in{max-width:1080px;margin:auto;padding:24px 20px}footer a{color:#fff}
 .atual{color:var(--cinza);font-size:.85rem}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.links ul{columns:1}}
+.rx-res{margin-top:16px;border-top:1px solid #e3e7ee;padding-top:14px}.rx-big{font-size:1.25rem;margin:.2em 0}
+.rx-obs{color:var(--cinza);font-size:.82rem}
+.box-raiox{background:#eaf1fb;border:1px solid #c9d9f0;border-radius:12px;padding:16px 18px;margin:22px 0}.box-raiox a{font-weight:700}

@@ -31,3 +31,56 @@ var WHATSAPP = "5511996579499";
     window.location.href = url;
   });
 })();
+(function(){
+  var f = document.getElementById('raiox'); if(!f) return;
+  var err = document.getElementById('rx-erro'), out = document.getElementById('rx-res');
+  var REF = {
+    pme: {v: 13.48, t: 'média dos contratos coletivos com até 29 vidas no início de 2026 (ANS)'},
+    grande: {v: 8.71, t: 'média dos contratos coletivos com 30 vidas ou mais no início de 2026 (ANS)'},
+    adesao: {v: 9.9, t: 'média dos planos coletivos no início de 2026 (ANS)'},
+    individual: {v: 5.11, t: 'teto da ANS para planos individuais de maio/2026 a abril/2027', teto: true}
+  };
+  function num(s){ s = String(s||'').replace(/[^0-9,.]/g,''); if(s.indexOf(',')>-1){ s = s.replace(/\./g,'').replace(',', '.'); } return parseFloat(s); }
+  function brl(n){ return n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'}); }
+  function pct(n, d){ return n.toLocaleString('pt-BR', {maximumFractionDigits: d||1}) + '%'; }
+  var ultimo = null;
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(f), a = num(d.get('antes')), b = num(d.get('depois')), vidas = d.get('vidas');
+    if(!vidas || !(a>0) || !(b>0)){ err.textContent = 'Preencha o número de pessoas e as duas mensalidades.'; err.hidden = false; return; }
+    err.hidden = true;
+    var tipo = d.get('tipo'), ref = REF[tipo], p = (b/a - 1) * 100, extra = (b - a) * 12;
+    var acima = p > ref.v + 0.05;
+    var h = '<p class="rx-big">Seu reajuste: <strong>' + pct(p) + '</strong></p>';
+    h += '<p>Referência: <strong>' + pct(ref.v, 2) + '</strong>, ' + ref.t + '.</p>';
+    if(extra > 0) h += '<p>Na prática: <strong>' + brl(extra) + ' a mais por ano</strong>.</p>';
+    if(ref.teto && acima){
+      h += '<p class="alerta">Seu aumento passou do teto da ANS. Se ninguém mudou de faixa etária (por exemplo, fez 59 anos), vale verificar com a operadora. A ANS também tem canais de atendimento ao consumidor.</p>';
+    } else if(acima){
+      h += '<p class="alerta">Seu reajuste ficou <strong>acima da média</strong>. Vale comparar: muitas vezes dá para trocar de operadora ou de produto aproveitando a carência já cumprida.</p>';
+    } else {
+      h += '<p>Seu reajuste está dentro da média. Mesmo assim, uma comparação pode mostrar opções com a mesma rede por menos.</p>';
+    }
+    h += '<p class="rx-obs">Mudança de faixa etária também aumenta a mensalidade e entra nesse cálculo. Médias servem como referência; cada contrato tem suas regras.</p>';
+    h += '<label class="lgpd"><input type="checkbox" id="rx-ok"> <span>Concordo em enviar estes dados à Elih Seguros pelo WhatsApp, conforme a <a href="/privacidade.html">política de privacidade</a>.</span></label>';
+    h += '<button type="button" class="btn" id="rx-wa">Quero uma revisão grátis no WhatsApp</button>';
+    out.innerHTML = h; out.hidden = false;
+    ultimo = {tipo: f.tipo.options[f.tipo.selectedIndex].text, vidas: vidas, a: a, b: b, p: p, op: (d.get('operadora')||'').trim()};
+    try { if(window.gtag) gtag('event','raiox_calculado'); } catch(_){}
+    out.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  out.addEventListener('click', function(e){
+    if(e.target.id !== 'rx-wa' || !ultimo) return;
+    if(!document.getElementById('rx-ok').checked){ alertBox(); return; }
+    var l = ['Olá! Fiz o Raio-X do Reajuste no site da Elih e quero uma revisão do meu plano.', '',
+      '• Tipo: ' + ultimo.tipo, '• Pessoas: ' + ultimo.vidas,
+      '• Antes: ' + brl(ultimo.a), '• Depois: ' + brl(ultimo.b), '• Reajuste: ' + pct(ultimo.p)];
+    if(ultimo.op) l.push('• Operadora: ' + ultimo.op);
+    try { if(window.fbq) fbq('track','Lead'); if(window.gtag) gtag('event','generate_lead'); } catch(_){}
+    window.location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(l.join('\n'));
+  });
+  function alertBox(){
+    var p = out.querySelector('.rx-falta');
+    if(!p){ p = document.createElement('p'); p.className = 'erro rx-falta'; p.textContent = 'Marque o aceite para enviar os dados.'; out.insertBefore(p, document.getElementById('rx-wa')); }
+  }
+})();
