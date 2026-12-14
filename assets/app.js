@@ -1,8 +1,31 @@
+(function(){
+  var b = document.querySelector('.wa-flutua'), f = document.getElementById('simulador') || document.getElementById('raiox');
+  if(!b) return;
+  if(!f || !('IntersectionObserver' in window)){ b.classList.remove('off'); return; }
+  new IntersectionObserver(function(es){ b.classList.toggle('off', es[0].isIntersecting); }).observe(f);
+})();
 // Número de WhatsApp da Elih (só dígitos, com 55 + DDD). Ex.: 5511999999999
 var WHATSAPP = "5511996579499";
 (function(){
   var f = document.getElementById('simulador'); if(!f) return;
   var err = document.getElementById('sim-erro');
+  var p2 = f.querySelector('.passo2'), cont = document.getElementById('sim-cont'), err1 = document.getElementById('sim-erro1');
+  if(p2 && cont){
+    p2.hidden = true; cont.hidden = false; f.querySelector('.passo-ind').hidden = false;
+    cont.addEventListener('click', function(){
+      var d = new FormData(f), falta = [];
+      if(!d.get('perfil')) falta.push('para quem é o plano');
+      if(!d.get('vidas')) falta.push('quantas pessoas');
+      if(!d.get('quando')) falta.push('quando pretende contratar');
+      if(falta.length){ err1.textContent = 'Falta escolher: ' + falta.join(', ') + '.'; err1.hidden = false; return; }
+      err1.hidden = true; f.querySelector('.passo1').hidden = true; p2.hidden = false;
+      document.getElementById('passo-n').textContent = '2'; f.querySelector('.voltar').hidden = false;
+      try { if(window.fbq) fbq('trackCustom','SimuladorPasso2'); if(window.gtag) gtag('event','simulador_passo2'); } catch(_){}
+      var c = f.querySelector('[name=cidade]'); if(c) c.focus();
+    });
+    document.getElementById('sim-volta').addEventListener('click', function(e){ e.preventDefault();
+      p2.hidden = true; f.querySelector('.passo1').hidden = false; document.getElementById('passo-n').textContent = '1'; });
+  }
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var d = new FormData(f), perfil = d.get('perfil');

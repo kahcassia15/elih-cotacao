@@ -12,21 +12,32 @@
 <form class="sim" id="simulador" novalidate>
   <h2>Simule em 1 minuto</h2>
   <p class="sim-sub">Receba as opções no WhatsApp. Sem custo e sem compromisso.</p>
+  <p class="passo-ind" hidden>Passo <b id="passo-n">1</b> de 2</p>
+  <div class="passo1">
   <fieldset><legend>Para quem é o plano?</legend>
     <div class="chips"><label class="chip"><input type="radio" name="perfil" value="MEI" required> Sou MEI</label><label class="chip"><input type="radio" name="perfil" value="Empresa" checked required> Minha empresa</label><label class="chip"><input type="radio" name="perfil" value="Família" required> Eu ou minha família</label></div>
   </fieldset>
-  <label>Cidade<select name="cidade" required><option selected>São Paulo</option><option>Guarulhos</option><option>Santo André</option><option>São Bernardo do Campo</option><option>São Caetano do Sul</option><option>Osasco</option><option>Barueri</option><option>Diadema</option><option>Mauá</option><option>Mogi das Cruzes</option><option>Taboão da Serra</option><option>Carapicuíba</option><option>Suzano</option><option>Cotia</option><option>Itaquaquecetuba</option><option>Embu das Artes</option><option>Itapevi</option><option>Ferraz de Vasconcelos</option><option>Outra cidade</option></select></label>
   <label>Quantas pessoas?<input name="vidas" type="number" min="1" max="999" inputmode="numeric" placeholder="Ex.: 3" required></label>
+  <fieldset><legend>Quando pretende contratar?</legend>
+    <div class="chips"><label class="chip"><input type="radio" name="quando" value="Este mês" required> Este mês</label><label class="chip"><input type="radio" name="quando" value="Nos próximos 3 meses" required> Em até 3 meses</label><label class="chip"><input type="radio" name="quando" value="Só estou pesquisando preços" required> Só pesquisando</label></div>
+  </fieldset>
+  <p class="erro" id="sim-erro1" hidden></p>
+  <button type="button" class="btn" id="sim-cont" hidden>Continuar</button>
+  </div>
+  <div class="passo2">
+  <label>Cidade<select name="cidade" required><option selected>São Paulo</option><option>Guarulhos</option><option>Santo André</option><option>São Bernardo do Campo</option><option>São Caetano do Sul</option><option>Osasco</option><option>Barueri</option><option>Diadema</option><option>Mauá</option><option>Mogi das Cruzes</option><option>Taboão da Serra</option><option>Carapicuíba</option><option>Suzano</option><option>Cotia</option><option>Itaquaquecetuba</option><option>Embu das Artes</option><option>Itapevi</option><option>Ferraz de Vasconcelos</option><option>Outra cidade</option></select></label>
   <label>Idade de cada pessoa<input name="idades" placeholder="Ex.: 38, 35, 8 (empresa grande: faixa, ex. 25 a 45)"></label>
-  <label>Hospital ou região que prefere <span class="opc">(opcional)</span><input name="hospital" placeholder="Ex.: perto do Tatuapé"></label>
   <label>Tem plano de saúde hoje?<select name="tem" required><option value="">Escolha</option><option>Não tenho</option><option>Tenho e quero trocar ou pagar menos</option><option>Tenho e só quero comparar</option></select></label>
   <label>Operadora e valor atual <span class="opc">(opcional)</span><input name="atual" placeholder="Ex.: Amil, R$ 4.800 para 10 vidas"></label>
-  <label>Quando pretende contratar?<select name="quando" required><option value="">Escolha</option><option>Este mês</option><option>Nos próximos 3 meses</option><option>Só estou pesquisando preços</option></select></label>
+  <label>Hospital ou região que prefere <span class="opc">(opcional)</span><input name="hospital" placeholder="Ex.: perto do Tatuapé"></label>
   <label>Seu nome<input name="nome" autocomplete="given-name" required></label>
   <label class="lgpd"><input type="checkbox" name="ok" required> <span>Concordo em enviar estes dados à Elih Seguros pelo WhatsApp para receber a cotação, conforme a <a href="/privacidade.html">política de privacidade</a>.</span></label>
   <p class="erro" id="sim-erro" hidden></p>
   <button type="submit" class="btn">Ver opções no WhatsApp</button>
+  <p class="voltar" hidden><a href="#" id="sim-volta">← Voltar</a></p>
+  </div>
 </form></div></section>
+<section class="prova"><ul class="in"><li><b>+4.000</b><span>empresas atendidas</span></li><li><b>31 anos</b><span>de experiência dos sócios</span></li><li><b>R$ 0</b><span>de custo para cotar</span></li></ul></section>
 <main><h2>Plano Porto Saúde para empresa e MEI</h2><p>A Porto Saúde (antiga Porto Seguro Saúde) vende planos só para empresas, com linhas regionais de melhor preço e linhas nacionais.</p><h2>Regras para contratar</h2><ul><li><strong>Quem pode contratar:</strong> empresas a partir de 3 vidas, incluindo sócios, funcionários e dependentes. A faixa PME vai de 3 a 99 vidas.</li><li><strong>MEI:</strong> pede 6 meses de CNPJ regular.</li><li><strong>Linhas:</strong> há linhas regionais, como Portomed e Pro, e linhas nacionais.</li><li><strong>Coparticipação:</strong> há planos com e sem coparticipação, conforme a linha.</li></ul><h2>Quanto custa</h2><p>O preço muda pela idade de cada pessoa, pela cidade, pelo número de vidas, pela acomodação e pela coparticipação. Por isso a gente não chuta valor: preencha o simulador e receba a cotação real no WhatsApp.</p><h2>Por que cotar com a Elih</h2><p>Além da Porto Saúde, a gente compara outras operadoras para o mesmo grupo de pessoas. Assim você vê se a Porto Saúde é mesmo a melhor opção para a sua empresa ou se outra entrega rede parecida pagando menos. A cotação é sem custo e você não paga nada a mais por contratar com corretor.</p><p>Já tem plano e o reajuste pesou? Faça o <a href="/raio-x-reajuste-plano-de-saude.html">Raio-X do Reajuste</a> ou veja a página de <a href="/cotacao-plano-de-saude-empresarial.html">cotação de plano de saúde empresarial</a>, com todas as operadoras.</p>
 <h2>Como funciona a cotação com a Elih</h2>
 <ol class="passos">
@@ -44,4 +55,5 @@
 <footer><div class="in"><p><strong>Elih Seguros</strong> · Corretora de seguros e planos de saúde · São Paulo, SP</p>
 <p>Este site é da corretora Elih Seguros e não é site oficial de nenhuma operadora de planos de saúde. As marcas das operadoras pertencem aos seus donos.</p>
 <p><a href="/privacidade.html">Política de privacidade</a></p></div></footer>
+<a class="wa-flutua off" href="https://wa.me/5511996579499?text=Ol%C3%A1%21%20Estou%20na%20p%C3%A1gina%20%22Plano%20de%20sa%C3%BAde%20Porto%20Sa%C3%BAde%20para%20empresas%20e%20MEI%22%20do%20site%20da%20Elih%20e%20quero%20falar%20com%20um%20especialista.">💬 Falar com especialista</a>
 <script src="/assets/app.js"></script></body></html>
