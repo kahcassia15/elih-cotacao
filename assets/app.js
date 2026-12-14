@@ -9,7 +9,10 @@ var WHATSAPP = "5511996579499";
     var falta = [];
     if(!perfil) falta.push('para quem é o plano');
     if(!d.get('vidas')) falta.push('quantas pessoas');
-    if(!(d.get('idades')||'').trim()) falta.push('as idades');
+    var nv = parseInt(d.get('vidas')||'0',10);
+    if(nv && nv <= 10 && !(d.get('idades')||'').trim()) falta.push('as idades');
+    if(!d.get('tem')) falta.push('se tem plano hoje');
+    if(!d.get('quando')) falta.push('quando pretende contratar');
     if(!(d.get('nome')||'').trim()) falta.push('seu nome');
     if(!d.get('ok')) falta.push('o aceite para enviar os dados');
     if(falta.length){ err.textContent = 'Falta preencher: ' + falta.join(', ') + '.'; err.hidden = false; return; }
@@ -20,12 +23,18 @@ var WHATSAPP = "5511996579499";
       '• Nome: ' + d.get('nome').trim(),
       '• Perfil: ' + perfil,
       '• Cidade: ' + d.get('cidade'),
-      '• Pessoas: ' + d.get('vidas'),
-      '• Idades: ' + d.get('idades').trim()
+      '• Pessoas: ' + d.get('vidas')
     ];
+    if((d.get('idades')||'').trim()) linhas.push('• Idades: ' + d.get('idades').trim());
+    linhas.push('• Plano hoje: ' + d.get('tem'));
+    linhas.push('• Quando: ' + d.get('quando'));
     if((d.get('hospital')||'').trim()) linhas.push('• Hospital/região: ' + d.get('hospital').trim());
-    if((d.get('atual')||'').trim()) linhas.push('• Plano atual: ' + d.get('atual').trim());
+    if((d.get('atual')||'').trim()) linhas.push('• Operadora/valor atual: ' + d.get('atual').trim());
     linhas.push('• Página: ' + document.title.split('|')[0].trim());
+    var tipo = perfil === 'Família' ? 'PF' : (perfil === 'MEI' ? 'MEI' : 'PJ');
+    var urg = d.get('quando') === 'Este mês' ? 'A' : (d.get('quando') === 'Nos próximos 3 meses' ? 'B' : 'C');
+    var troca = d.get('tem') === 'Tenho e quero trocar ou pagar menos' ? 'T' : '';
+    linhas.push('• Código: ' + tipo + nv + '-' + urg + troca);
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(linhas.join('\n'));
     try { if(window.fbq) fbq('track','Lead'); if(window.gtag) gtag('event','generate_lead'); } catch(_){}
     window.location.href = url;
